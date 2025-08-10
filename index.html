@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gotham Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- simple bat SVG -->
+      <div class="bat-logo" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12C3 9 6 8 8 9C9.5 6 12 4 12 4C12 4 14.5 6 16 9C18 8 21 9 22 12C20 11 18 13 17 14C16 15 15 15.2 12 14C9 15.2 8 15 7 14C6 13 4 11 2 12Z"
+                fill="#d4af37"/>
+        </svg>
+      </div>
+
+      <div class="header-texts">
+        <h1>Task Manager</h1>
+        <p class="subtitle">one task at a time</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="panel input-panel">
+      <div class="panel-title">+ Add New Mission</div>
+
+      <div class="input-row">
+        <input id="taskInput" type="text" placeholder="Enter your mission..." />
+        <input id="deadlineInput" type="datetime-local" />
+        <button id="addBtn" title="Add mission">+</button>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" id="totalCount">0</div>
+        <div class="stat-label">Total Missions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="pendingCount">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="completedCount">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </section>
+
+    <section id="missionsPanel" class="panel missions-panel">
+      <!-- mission list or empty state injected by JS -->
+      <div id="emptyState" class="empty-state">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 12C3 9 6 8 8 9C9.5 6 12 4 12 4C12 4 14.5 6 16 9C18 8 21 9 22 12C20 11 18 13 17 14C16 15 15 15.2 12 14C9 15.2 8 15 7 14C6 13 4 11 2 12Z" fill="#9e9e9e"/>
+        </svg>
+        <h3>No missions yet</h3>
+        <p>Add your first mission above.</p>
+      </div>
+
+      <ul id="missionList" class="mission-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
